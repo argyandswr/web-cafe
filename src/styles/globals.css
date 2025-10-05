@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Itim&family=Source+Code+Pro:ital@0;1&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Itim", cursive;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  outline: none;
+  border: none;
+}
+
+p {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+video, svg, picture, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}

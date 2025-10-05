@@ -1,0 +1,13 @@
+.label {
+  display: flex;
+  gap: 8px; 
+  flex-direction: column;
+  font-weight: bold;
+}
+
+.select {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #1c1c1c;
+  appearance: none;
+}
