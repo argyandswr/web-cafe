@@ -14,3 +14,16 @@ export const getMenus = async (category? : string) => {
   }); 
   return result; 
 }
+
+export const searchMenus = async (search? : string) => {
+  let url = `${environment.API_URL}/menu?page=1&pageSize=25`; 
+
+  if (search) {
+    url += `&search=${search}`;
+  }
+
+  const result = await fetchAPI(url, {
+    method: 'GET',
+  }); 
+  return result; 
+}

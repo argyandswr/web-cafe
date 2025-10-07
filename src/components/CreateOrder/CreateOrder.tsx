@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { ICart, IMenu } from "../../types/order";
-import { getMenus } from "../../services/menu.service";
+import { getMenus, searchMenus } from "../../services/menu.service";
 import styles from "./CreateOrder.module.css";
 import Button from "../ui/Button";
 import { filters, tables } from "./CreateOrder.constants";
@@ -14,6 +14,7 @@ const CreateOrder = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [carts, setCarts] = useState<ICart[]>([]);
   const category = searchParams.get("category");
+  const search = searchParams.get("search")
 
   useEffect(() => {
     const fetchOrder = async () => {
@@ -22,6 +23,26 @@ const CreateOrder = () => {
     };
     fetchOrder();
   }, [category]);
+
+  const handleSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement; 
+
+    const search = form.search.value; 
+    if (!search) {
+      setSearchParams({});
+    } else {
+      setSearchParams({ search: search });
+    }
+  }
+  useEffect(() => {
+    const fetchOrder = async () => {
+      const result = await searchMenus(search as string);
+      setMenus(result.data);
+    };
+    fetchOrder();
+  }, [search]);
+
 
   const handleAddToCart = (type: string, name: string, id: string) => {
     const itemIsInCart = carts.find((item: ICart) => item.menuItemId === id); 
@@ -63,6 +84,10 @@ const CreateOrder = () => {
     <main className={styles.create}>
       <div className={styles.menu}>
         <h1>Explore Our Best Menu</h1>
+          <form className={styles.search} onSubmit={handleSearch}>
+            <Input id="search" label="" name="search" placeholder="Search Menu" />
+            <Button type="submit" color="secondary">Search</Button>
+          </form>
         <div className={styles.filter}>
           {filters.map((filter) => (
             <Button
